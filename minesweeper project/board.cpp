@@ -1,6 +1,6 @@
-#include "Board.h"
+
+#include "board.h"
 #include <cstdlib>
-#include <ctime>
 
 // Constructor
 Board::Board()
@@ -26,8 +26,6 @@ void Board::initializeBoard()
 // Place exactly 10 random mines
 void Board::placeMines()
 {
-    srand(time(0));
-
     int minesPlaced = 0;
 
     while (minesPlaced < 10)
@@ -35,23 +33,25 @@ void Board::placeMines()
         int row = rand() % SIZE;
         int col = rand() % SIZE;
 
-        // Check if this cell already has a mine
+        // Prevent duplicate mines
         if (!internalBoard[row][col].getHasMine())
         {
             internalBoard[row][col].setHasMine(true);
+            internalBoard[row][col].setAdjacentMines(-1);
+
             minesPlaced++;
         }
     }
 }
 
-// Calculate mines around every cell
+// Calculate neighboring mines
 void Board::calculateAdjacentMines()
 {
     for (int row = 0; row < SIZE; row++)
     {
         for (int col = 0; col < SIZE; col++)
         {
-            // If this cell contains a mine, skip it
+            // Skip mine cells
             if (internalBoard[row][col].getHasMine())
             {
                 continue;
@@ -64,6 +64,10 @@ void Board::calculateAdjacentMines()
             {
                 for (int j = -1; j <= 1; j++)
                 {
+                    // Skip the current cell
+                    if (i == 0 && j == 0)
+                        continue;
+
                     int newRow = row + i;
                     int newCol = col + j;
 
@@ -79,11 +83,11 @@ void Board::calculateAdjacentMines()
                 }
             }
 
-            // Store the neighboring mine count
             internalBoard[row][col].setAdjacentMines(count);
         }
     }
 }
+
 // Get information about a particular cell
 Cell& Board::getCell(int row, int col)
 {
@@ -101,5 +105,3 @@ void Board::setDisplayCell(int row, int col, char value)
 {
     displayBoard[row][col] = value;
 }
-
-

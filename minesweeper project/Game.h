@@ -1,17 +1,35 @@
-#ifndef GAME_H //prevent the same header file for being incclude in multiple lines
+
+#ifndef GAME_H
 #define GAME_H
+
 #include "board.h"
+#include <deque>
+
+struct BoardState
+{
+    bool revealed[9][9];
+    bool flagged[9][9];
+    char display[9][9];
+};
+
 class Game
 {
 public:
-    void run();   // this will start game
+    void run();
 
 private:
     Board board;
-    void showMenu(); // used to display the game menu
-    bool processCommand();//read and process the player command/
+
+    // Stores previous board states for Undo
+    std::deque<BoardState> history;
+
+    // Maximum number of successful undos is three
+    int undoCount = 0;
+
+    void showMenu();
+    bool processCommand();
     void displayBoard();
+    void revealDFS(int row, int col);
 };
 
-#endif // completes the header guard
-
+#endif
