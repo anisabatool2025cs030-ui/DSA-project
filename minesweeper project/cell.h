@@ -2,19 +2,19 @@
 class Cell
 {
 private:
-    bool hasMine;
-    bool isRevealed;
-    bool isFlagged;
-    int adjacentMines;
+    bool hasMine;      //has mine or not 
+    bool isRevealed;   //check reveal cell that is open or not
+    bool isFlagged;    //player marked flag or not
+    int adjacentMines; //num of mines 
 
 public:
     Cell();
-
-    bool getHasMine();
-    bool getIsRevealed();
+    // get the values
+    bool getHasMine(); 
+    bool getIsRevealed(); 
     bool getIsFlagged();
-    int getAdjacentMines();
-
+    int getAdjacentMines(); //0 to 8 neighbours of -1 (mine)
+    //set the values
     void setHasMine(bool mine);
     void setIsRevealed(bool revealed);
     void setIsFlagged(bool flagged);

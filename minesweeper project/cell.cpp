@@ -1,10 +1,8 @@
-
-#include "Cell.h"
-
+#include "Cell.h"   //include header file
 // Constructor: gives every new cell its default values
-Cell::Cell()
+Cell::Cell() //scope resolution operator
 {
-    hasMine = false;
+    hasMine = false;     //initlaize the empty cells 
     isRevealed = false;
     isFlagged = false;
     adjacentMines = 0;

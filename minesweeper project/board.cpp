@@ -1,24 +1,23 @@
-
-#include "board.h"
-#include <cstdlib>
+#include "board.h"  //include the header file
+#include <cstdlib>  //random number functions such as rand()
 
 // Constructor
 Board::Board()
 {
-    initializeBoard();
-    placeMines();
+    initializeBoard(); //here order matter
+    placeMines();     //initalize-> placemine -> adjust neighbours
     calculateAdjacentMines();
 }
 
 // Initialize all 81 cells
 void Board::initializeBoard()
 {
-    for (int row = 0; row < SIZE; row++)
+    for (int row = 0; row < SIZE; row++)  //initialize row
     {
-        for (int col = 0; col < SIZE; col++)
+        for (int col = 0; col < SIZE; col++)  //initialize columns
         {
-            internalBoard[row][col] = Cell();
-            displayBoard[row][col] = '#';
+            internalBoard[row][col] = Cell(); //new objects for cell
+            displayBoard[row][col] = '#';  //hides the cell
         }
     }
 }
@@ -26,20 +25,20 @@ void Board::initializeBoard()
 // Place exactly 10 random mines
 void Board::placeMines()
 {
-    int minesPlaced = 0;
+    int minesPlaced = 0;   //shows many unique mines are placed
 
-    while (minesPlaced < 10)
+    while (minesPlaced < 10) //check mine 
     {
-        int row = rand() % SIZE;
-        int col = rand() % SIZE;
+        int row = rand() % SIZE;  //generate random coordinate in row
+        int col = rand() % SIZE;  //generate random coordinate in column
 
         // Prevent duplicate mines
-        if (!internalBoard[row][col].getHasMine())
+        if (!internalBoard[row][col].getHasMine())//check does a cell contain mine
         {
-            internalBoard[row][col].setHasMine(true);
-            internalBoard[row][col].setAdjacentMines(-1);
+            internalBoard[row][col].setHasMine(true);//place mines
+            internalBoard[row][col].setAdjacentMines(-1);//set surounding of the mines
 
-            minesPlaced++;
+            minesPlaced++; // increment th ecount of mine
         }
     }
 }
@@ -51,8 +50,8 @@ void Board::calculateAdjacentMines()
     {
         for (int col = 0; col < SIZE; col++)
         {
-            // Skip mine cells
-            if (internalBoard[row][col].getHasMine())
+          
+            if (internalBoard[row][col].getHasMine())//check if the current cell is mine
             {
                 continue;
             }
@@ -64,8 +63,8 @@ void Board::calculateAdjacentMines()
             {
                 for (int j = -1; j <= 1; j++)
                 {
-                    // Skip the current cell
-                    if (i == 0 && j == 0)
+                    // Skip the  cell with  mine 
+                    if (i == 0 && j == 0) // i = row , j= col
                         continue;
 
                     int newRow = row + i;
@@ -73,23 +72,23 @@ void Board::calculateAdjacentMines()
 
                     // Check board boundaries
                     if (newRow >= 0 && newRow < SIZE &&
-                        newCol >= 0 && newCol < SIZE)
+                        newCol >= 0 && newCol < SIZE)//the neighbours should not execed the surroundings
                     {
-                        if (internalBoard[newRow][newCol].getHasMine())
+                        if (internalBoard[newRow][newCol].getHasMine())//check neighbour cell
                         {
-                            count++;
+                            count++;//if mine found add to the count
                         }
                     }
                 }
             }
 
-            internalBoard[row][col].setAdjacentMines(count);
+            internalBoard[row][col].setAdjacentMines(count);//After checking all valid neighbors, save the result inside the original cell.
         }
     }
 }
 
-// Get information about a particular cell
-Cell& Board::getCell(int row, int col)
+// Get information about a particular cell 
+Cell& Board::getCell(int row, int col)//& reference the changes occur to the same board otherwise it make copy
 {
     return internalBoard[row][col];
 }

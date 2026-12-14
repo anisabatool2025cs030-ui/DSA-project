@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "Cell.h"  //allows board to use our cell class
