@@ -56,9 +56,9 @@ void performDFS(Grid& board, int row, int col, int size = 9)
     {
         pair<int, int> current = cellStack.top();//store top stack coordinates in current
         cellStack.pop();//removes from the cell
-        
+
         //seprate the coordiante into row and col
-        int currentRow = current.first; 
+        int currentRow = current.first;
         int currentCol = current.second;
 
         //check the boundaries
@@ -69,7 +69,7 @@ void performDFS(Grid& board, int row, int col, int size = 9)
         Cell& cell = board.getCell(currentRow, currentCol);//ontain the actual cell
 
         //if these conditon are true the  cell shouldn't be revealed & skip unsuitable cells
-        if (cell.getIsRevealed() ||cell.getIsFlagged() cell.getHasMine())
+        if (cell.getIsRevealed() || cell.getIsFlagged() || cell.getHasMine())
             continue;
 
         cell.setIsRevealed(true);//make the  cell in interanal board revelaed 
@@ -186,7 +186,7 @@ bool findBenchmarkStart(Board& board, int& startRow, int& startCol)
 
             if (!cell.getHasMine() &&         //all 4 condition must satisfy
                 !cell.getIsRevealed() &&     //cell must be safe,hidden,unflagged n have 0 neighboring mines.
-                !cell.getIsFlagged() &&     
+                !cell.getIsFlagged() &&
                 cell.getAdjacentMines() == 0)
             {
                 startRow = r;    //save the founded coordinate 
@@ -323,7 +323,7 @@ public:
     Cell& getCell(int r, int c) { return cells[r * size + c]; }//our DFS and BFS functions need to access and modify cells
     void setDisplayCell(int r, int c, char value) { display[r * size + c] = value; }//This changes the visible character at the specified position
     bool sameResult(const BenchmarkGrid& other) const { return display == other.display; }//checks whether DFS and BFS produced identical display boards
-    
+
     //lambda function
     int revealedCount() const
     {
@@ -367,7 +367,7 @@ void compareLargeGrids()
 }
 
 // Display menu
-void Game::showMenu()      
+void Game::showMenu()
 {
     cout << "\n===== MINESWEEPER =====\n";
     cout << "r row col = Reveal\n";
